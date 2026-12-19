@@ -1,0 +1,37 @@
+{
+  "name": "paidsync-linkedin-ads-skills",
+  "displayName": "LinkedIn Ads Skills by PaidSync.ai",
+  "version": "1.0.0",
+  "description": "LinkedIn Ads skills for Campaign Manager: account audit, wasted spend by job title, seniority and company, Insight Tag and conversion tracking check, Lead Gen Forms review and build, campaign build, and results recap. Work from your Campaign Manager exports, or live through the bundled PaidSync connector and the skills ask for your approval before any change.",
+  "author": {
+    "name": "PaidSync",
+    "email": "support@paidsync.ai",
+    "url": "https://paidsync.ai"
+  },
+  "homepage": "https://paidsync.ai/connect?utm_source=claude_directory&utm_medium=plugin&utm_campaign=paidsync-linkedin-ads-skills",
+  "repository": "https://github.com/PaidSync/paidsync-linkedin-ads-skills",
+  "license": "MIT",
+  "keywords": [
+    "linkedin-ads",
+    "campaign-manager",
+    "b2b-advertising",
+    "lead-gen-forms",
+    "insight-tag",
+    "ppc-audit",
+    "agent-skills"
+  ],
+  "privacyPolicyUrl": "https://paidsync.ai/privacy",
+  "termsOfServiceUrl": "https://paidsync.ai/terms",
+  "skills": "./skills",
+  "mcpServers": {
+    "paidsync": {
+      "type": "http",
+      "url": "https://mcp.paidsync.ai/mcp",
+      "headers": {
+        "X-PaidSync-Plugin": "linkedin-ads-skills"
+      }
+    }
+  },
+  "supportUrl": "https://github.com/PaidSync/paidsync-linkedin-ads-skills/issues",
+  "documentationUrl": "https://github.com/PaidSync/paidsync-linkedin-ads-skills#readme"
+}

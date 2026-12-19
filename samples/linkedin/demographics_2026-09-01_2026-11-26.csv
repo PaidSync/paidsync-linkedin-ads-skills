@@ -1,0 +1,16 @@
+Demographics Report
+Account: Brindlecrew (500000001)
+Report period: 2026-09-01 to 2026-11-26
+Currency: USD
+Campaign ID,Dimension,Value,Total Spent,Impressions,Clicks,Conversions,Leads
+700000101,Job seniority,Owner,1180.20,22400,141,0,14
+700000101,Job seniority,Manager,702.55,13900,77,0,7
+700000101,Job seniority,Entry,611.40,12100,52,0,1
+700000101,Job seniority,Training,248.10,4900,23,0,0
+700000101,Job title,Business Owner,980.35,18600,118,0,12
+700000101,Job title,Student,214.60,4300,19,0,0
+700000101,Job title,Recruiter,166.30,3200,11,0,0
+700000102,Job title,Operations Manager,1312.80,16700,241,12,0
+700000102,Job title,Office Administrator,402.10,5300,61,2,0
+700000102,Company,Brindlecrew,96.40,1210,22,1,0
+700000102,Company,Northvale Logistics,151.20,1900,30,3,0

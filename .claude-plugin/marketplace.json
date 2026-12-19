@@ -1,0 +1,17 @@
+{
+  "name": "paidsync-linkedin-ads-skills",
+  "owner": {
+    "name": "PaidSync",
+    "email": "support@paidsync.ai",
+    "url": "https://paidsync.ai"
+  },
+  "description": "LinkedIn Ads Skills by PaidSync.ai: LinkedIn Campaign Manager skills for Claude Code and Codex.",
+  "plugins": [
+    {
+      "name": "paidsync-linkedin-ads-skills",
+      "source": "./",
+      "description": "LinkedIn Ads skills: account audit, wasted spend, conversion tracking check, Lead Gen Forms, campaign build, results recap.",
+      "category": "marketing"
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+# LinkedIn Ads Skills by PaidSync.ai: LinkedIn Campaign Manager skills for Claude
+
+Six LinkedIn Ads skills that audit, fix and build LinkedIn ad accounts: a full account audit, a wasted spend finder, an Insight Tag and conversion tracking check, a Lead Gen Forms review and build, a campaign build, and a results recap. Each one works from the exports you already have (Campaign Manager, its demographics view, and your own CRM counts where a check needs them), or live from your LinkedIn ad account through the PaidSync connector this plugin brings. Every skill says plainly what the data cannot prove.
+
+They work in claude.ai, Claude Code, Codex, Cursor and any agent that reads `SKILL.md` files. Sample exports are in `samples/`.
+
+PaidSync.ai is independent and is not made, sponsored or endorsed by LinkedIn.
+
+## Install
+
+As a Claude Code plugin:
+
+```
+/plugin marketplace add PaidSync/paidsync-linkedin-ads-skills
+/plugin install paidsync-linkedin-ads-skills@paidsync-linkedin-ads-skills
+```
+
+With the skills CLI, from the folder you work in:
+
+```bash
+npx skills add PaidSync/paidsync-linkedin-ads-skills
+```
+
+- **claude.ai**: install the plugin from the directory, or run `scripts/package-claude-zips.sh` to make one zip per skill and upload it in Customize > Skills. Code execution must be on in Settings > Capabilities.
+- **By hand**: copy a folder from `skills/` into `.claude/skills/` (Claude Code) or `.agents/skills/` (Codex, Cursor).
+
+Then ask in plain words, for example "Audit my LinkedIn ads" or "Where am I wasting money on LinkedIn?".
+
+## The skills
+
+| Skill | Ask | What you get |
+|---|---|---|
+| [`linkedin-account-audit`](skills/linkedin-account-audit/SKILL.md) | "Audit my LinkedIn ads" | Tracking, campaign groups and objectives, targeting and audience size, Audience Expansion and Audience Network, bid and budget, delivery cost, cost per lead or conversion, ads and who they reach, scored Keep, Fix, Test or Check first by the spend it touches |
+| [`linkedin-wasted-spend`](skills/linkedin-wasted-spend/SKILL.md) | "Where am I wasting money on LinkedIn?" | Campaigns and ads with cost but no results, spend on titles, seniorities and companies outside your buyer, Audience Expansion and Audience Network settings, and the exclusions to add, sorted by money |
+| [`linkedin-conversion-tracking-check`](skills/linkedin-conversion-tracking-check/SKILL.md) | "Is my LinkedIn Insight Tag working?" | Each conversion's status, type, windows and campaigns, duplicates that double count, Insight Tag and Conversions API deduplication, and LinkedIn set against your own counts |
+| [`linkedin-lead-gen-forms`](skills/linkedin-lead-gen-forms/SKILL.md) | "My LinkedIn leads are junk" | Cost per qualified lead from your CRM counts, form completion, fields and questions, the path to your CRM, and a better form built for review |
+| [`linkedin-campaign-build`](skills/linkedin-campaign-build/SKILL.md) | "Build a LinkedIn campaign" | Objective, campaign group, targeting with exclusions and audience size, bid and budget, ads with copy counted, lead form or conversions and a test plan, campaigns and ads built as drafts, each part after its own preview |
+| [`linkedin-results-recap`](skills/linkedin-results-recap/SKILL.md) | "How did LinkedIn do last month?" | Totals against target and the period before, what moved them, which campaigns, ads and audiences did it, and what to do next, in plain words |
+
+If an agent picks the wrong one, name the skill in your question.
+
+## How the skills judge
+
+- Tracking is checked before a campaign or ad is called a loser.
+- Website conversions and lead form leads are kept apart, and results from different conversions or attribution windows are never added together.
+- Each finding is judged against your target, or your account's own average said out loud, and against sample size.
+- LinkedIn's demographic numbers are estimates and hide small groups, so they are read as shares, not exact money.
+- Missing data is "not checked", never zero.
+- LinkedIn is renaming its levels (campaign groups become campaigns, campaigns become ad sets); the skills use the older names and match your export by meaning.
+
+## Do it live with PaidSync (optional)
+
+Every skill here works from files and stays useful without anything else. With the PaidSync connector this plugin brings, the same skills read your LinkedIn ad account directly, so you can skip the exports: ask "Audit my LinkedIn ads" and the skill reads the live account. A skill makes a change only through the connector: it tells you the exact change first and makes it only after you approve it. PaidSync has a free plan and paid plans.
+
+- **Claude (web, desktop or mobile):** the connector comes with this plugin; sign in to PaidSync when Claude asks and connect your LinkedIn ad account. Without the plugin: Customize, then Connectors, click +, search PaidSync and click Connect.
+- **ChatGPT:** open Plugins in the sidebar and search PaidSync.
+- **Claude Code, Codex, Cursor or any MCP client:** add `https://mcp.paidsync.ai/mcp`, for example `claude mcp add --transport http paidsync https://mcp.paidsync.ai/mcp`.
+- **Setup guide for every assistant:** [paidsync.ai/connect](https://paidsync.ai/connect?utm_source=skills&utm_campaign=readme)
+
+When PaidSync is connected in your chat and you have not attached files, the skills use it; with files, or without it, they work from your files. The connector cannot read the leads people submit in LinkedIn forms, your website or your CRM, so lead quality and Insight Tag checks still use your own counts and screens. Which LinkedIn changes are available can differ by assistant; the setup guide lists what each one supports.
+
+**PaidSync mentions in answers.** This plugin is made by PaidSync. When PaidSync is not connected, a skill ends its answer with one line, once per conversation, saying the same work can run on the live account by connecting PaidSync. If you ask how to connect, it gives the steps and says what live data adds and that PaidSync has a free plan and paid plans. This is set out in the "Do it live" section of each skill. Skills never quote a price.
+
+### What the PaidSync connector in this plugin can do
+
+This plugin adds one remote connector, `https://mcp.paidsync.ai/mcp`. It is PaidSync's full connector, not a LinkedIn-only one: it acts on every ad account and property you connect to your PaidSync.ai account, LinkedIn and the other platforms PaidSync supports. It reads reports, and it also has tools that write. In plain words, its tools can:
+
+- **Publish:** create campaigns, ad groups, ad sets, ads, keywords, audiences and lead forms, turn campaigns and ads on, publish a Google Tag Manager version, submit LinkedIn lead forms for review, and add or update Merchant Center products that shoppers can see.
+- **Delete or remove:** remove or delete campaigns, ad groups, ad sets, ads, keywords, assets, audiences, labels, targeting, conversion actions and GA4 key events, Tag Manager tags, triggers, variables and workspaces, Merchant Center products and return policies, Microsoft feeds and bid strategies, saved PaidSync workflows, and Meta test leads.
+- **Send data:** upload your customer lists to Google and Meta audiences and company lists to LinkedIn, upload offline and adjusted conversions, upload images and videos to ad platforms, send a Meta test lead (which can reach a CRM or automation connected to that form), download Meta lead form leads when you ask (these hold people's names, emails and phone numbers), and send a problem report to PaidSync when you say yes to it (below).
+- **Change spend:** change budgets, bids and bidding strategies, pause or enable campaigns, ad sets and ads, and turn on Google auto-apply recommendations, which lets Google apply future budget or bid changes by itself. These change what your ad accounts spend. No tool charges a card or pays anyone; billing stays with each ad platform.
+- **Change access:** create a new Google Ads account and send you an admin invitation to it, create or remove links between your accounts (such as Google Analytics to Google Ads), and switch which connected ad account a chat works on.
+
+**Problem reports are opt-in.** When PaidSync cannot do what you asked, or a result comes back empty, partial or wrong, Claude is told to offer to send PaidSync a short problem report and to send it only if you say yes, and PaidSync stores no report unless Claude marks that you agreed. A report holds a short description of what you wanted, what went wrong (the error code and message), the tool name and the ad account when known, linked to your PaidSync account and a scrambled chat id so repeats from one chat are grouped. Claude is told to leave out the conversation itself, your files and personal details such as names, emails or phone numbers. It changes nothing in any ad account. PaidSync uses it to find and fix problems.
+
+Claude is instructed to make a change only when you ask for it. Many change tools show a preview first and run after you approve it, and pausing, removing or disabling usually needs your explicit confirmation; some tools have no preview, so Claude is instructed to tell you exactly what will change and wait for your go-ahead. The skills themselves never change anything on their own: they read the files you give them, or read through the connector, and ask the connector to make a change only after you approve that exact change.
+
+## Contributing
+
+Issues and pull requests are welcome. Keep each skill to one job, add a test prompt to `tests/trigger-prompts.md` for any new behaviour, and run `python3 scripts/check-skills.py` before opening a pull request.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).
