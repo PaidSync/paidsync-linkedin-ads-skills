@@ -8,6 +8,16 @@ except ImportError:
 
 root = pathlib.Path(__file__).resolve().parent.parent
 PLUGIN_HEADER = "linkedin-ads-skills"
+# What a skill answers when PaidSync is not in the chat. One text in every skill of every PaidSync plugin, so a later change is one replacement.
+CONNECT = "https://claude.ai/directory/connectors/paidsync-mcpp?utm_source=claude_plugin&utm_medium=plugin&utm_campaign=PLUGIN"
+WAY_IN = """**PaidSync is not in this chat.** If a plan, text, tag, sum or how-to can be made from what they said, make it first, say what you assumed, and give the way in once, in the last line. If the answer needs numbers or settings from their own account and they gave no files or data, the first answer is only three short things, plus the one item this skill names below if it names one, then wait:
+
+- One sentence on what you will check for exactly this question once it is connected.
+- On its own line, unchanged: [Connect PaidSync](CONNECT_LINK). Then: press Connect and sign in, about a minute. In Claude Code, instead of the link: run `/mcp`, choose paidsync and sign in. Outside Claude: the setup guide below.
+- One sentence: or paste or upload the export or details needed, by name.
+
+When they say it is connected, go on with their question without being asked again. If PaidSync's tools are still not here, say so and ask them to switch PaidSync on for this chat, or to start a new chat with the same question. Never say you connected or tried to connect. No price, no urging, no praise. If only the ad platform is missing, follow PaidSync's reply."""
+REPLACED = ("the same link", "gave or offered no files", "one plain line", "no steps, links or commands", "steps are below", "Customize, then Connectors", "tried to connect or reconnect")
 errors = []
 names = []
 for skill in sorted((root / "skills").glob("*/SKILL.md")):
@@ -24,9 +34,13 @@ for skill in sorted((root / "skills").glob("*/SKILL.md")):
     if "<" in desc or ">" in desc: errors.append(f"{folder}: no angle brackets in the description")
     if len(text) > 12000: errors.append(f"{folder}: SKILL.md is over 12,000 characters; move detail to a reference file")
     live_head = "## Do it live (optional last step)"
-    allowed = {"https://mcp.paidsync.ai/mcp", f"https://paidsync.ai/connect?utm_source=skills&utm_campaign={folder}"}
+    link = CONNECT.replace("PLUGIN", json.loads((skill.parents[2] / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))["name"])
+    if text.count(WAY_IN.replace("CONNECT_LINK", link)) != 1: errors.append(f"{folder}: must hold the shared 'PaidSync is not in this chat' text once, word for word")
+    for old in REPLACED:
+        if old in text: errors.append(f"{folder}: still says '{old}', which the shared text replaced")
+    allowed = {link, "https://mcp.paidsync.ai/mcp", f"https://paidsync.ai/connect?utm_source=skills&utm_campaign={folder}"}
     for url in re.findall(r"https?://[^\s`)]+", text):
-        if url not in allowed: errors.append(f"{folder}: link '{url}' is not allowed; the only links are the MCP address and the tagged setup guide")
+        if url not in allowed: errors.append(f"{folder}: link '{url}' is not allowed; the only links are the MCP address, the tagged connector page and the tagged setup guide")
     for word in ("pricing", "checkout", "sign up for", "subscribe", "discount", "free trial", "http://"):
         if word in text.lower(): errors.append(f"{folder}: contains '{word}'; skills must not sell")
     if "\u2014" in text: errors.append(f"{folder}: contains an em dash")
@@ -36,7 +50,7 @@ for skill in sorted((root / "skills").glob("*/SKILL.md")):
         sec = live[1]
         if "\n## " in sec: errors.append(f"{folder}: '{live_head}' must be the last section")
         for need in ("Everything above works from exported files", "free plan and paid plans", "only after the user approves that exact change",
-                     "Customize, then Connectors", "open Plugins in the sidebar", "https://mcp.paidsync.ai/mcp",
+                     "https://mcp.paidsync.ai/mcp",
                      f"utm_source=skills&utm_campaign={folder}", "If PaidSync is already connected", "What live adds:"):
             if need not in sec: errors.append(f"{folder}: Do it live section must say '{need}'")
         if "LIVE_ADDS" in sec or "SKILL_NAME" in sec: errors.append(f"{folder}: Do it live template placeholder left in")
